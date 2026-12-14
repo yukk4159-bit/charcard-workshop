@@ -1,13 +1,13 @@
 # 角色卡工坊 — a DSH agent preset for authoring SillyTavern character cards.
 #
 # One `@deepseek-ai/dsh-agent-preset` declaration. The plugin list is the shipped
-# 0.2.2-rc.5 `standard` preset (标准模式) — the same tools, so this mode is a lens
-# rather than a different agent — plus a persona that routes card work to the
-# right skill, and a larger catalog description cap so the routing tails survive.
+# 0.3.0-rc.2 `standard` preset — the same tools, so this mode is a lens rather
+# than a different agent — plus a persona that routes card work to the right
+# skill, and a larger catalog description cap so the routing tails survive.
 #
-# Kept in sync with `presets/standard.patch.yml` from the running DSH release:
-# rows the older upstream patch carried (tool-ralph, the list-agents subpath,
-# modelSelectionSettings/backgroundMode) no longer exist in 0.2.2-rc.5.
+# Re-based for 0.3.0-rc.2: tool-office became tool-document (document_* tools),
+# tool-cordis is new and part of standard, tool-fs no longer pins applyPatch off
+# (apply_patch defaults on now), and tool-plugin-manager follows the profile rule.
 #
 # Skill discovery uses the provider's own default roots; no path appears here:
 #   rank 400 `user-dsh`    -> `$DSH_HOME/skills`  (install the companion skills here)
@@ -96,9 +96,6 @@
             disabled: !!js process.platform !== 'win32'
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
-            config:
-              # Set false to drop the apply_patch tool beside edit.
-              applyPatch: false
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
@@ -197,10 +194,12 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
-          - id: tool-office
-            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: !!js "!ctx.get('profileContext')"

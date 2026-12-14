@@ -1,6 +1,6 @@
 {
   "name": "charcard-workshop",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "description": "角色卡工坊 — a DeepSeek Harness agent preset and skill set for authoring SillyTavern character cards.",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "skills"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0"
+    "dsh": "^0.3.0-rc.2"
   },
   "repository": {
     "type": "git",
